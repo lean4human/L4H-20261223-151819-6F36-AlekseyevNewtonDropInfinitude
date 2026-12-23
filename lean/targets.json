@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-151819-6F36-AlekseyevNewtonDropInfinitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2a6c791cc847fa974b1dc7792c25e5f84e19d0007df6ee36d38378a3f109fb0",
+      "source": {
+        "revision": "ab31d27535c5e8d7f63c2ef72046a8144346886f",
+        "path": "README.md",
+        "sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6",
+        "authors": [
+          "Max Alekseyev"
+        ],
+        "locator": "OEIS A400649, revision eight, lines five through eight. The final comment conjectures infinitely many drops.",
+        "prior_credit": "Max Alekseyev proposed the conjecture in OEIS A400649. Carson Richardson recorded the first hit formulation in Open Math Agents. The reduction by manolosake separates an unboundedness condition from a rounding implication. Open Math Agents credits tarnhold with the latter. The notes by ddanila give bounds on neighboring counts."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count. Are there infinitely many drop indices? Equivalently, for every integer $B\\ge0$, does there exist $q>B$ with $T(q)=T(q+1)+1$?",
+          "title": "Does the number of integer Newton steps to a square root drop infinitely often?",
+          "value": "The question requires drops beyond every bound, even when successive observed drops are far apart."
+        },
+        "zh": {
+          "statement": "给定正整数 $q$，令 $x_0=q^2$，按 $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor$$ 迭代。令 $T(q)$ 为首次达到 $x_j=q$ 的下标 $j\\ge0$。若 $T(q)=T(q+1)+1$，称 $q$ 为下降下标。计算 $T(q+1)$ 时把参数换成 $q+1$，从 $(q+1)^2$ 重新开始。 下降下标是否有无穷多个？等价地，对每个整数 $B\\ge0$，是否都存在 $q>B$ 使得 $T(q)=T(q+1)+1$？",
+          "title": "用整数牛顿迭代求平方根时，所需步数会无穷多次下降吗？",
+          "value": "问题要求在任意界限之后仍有下降下标，即使已知的相邻两处下降相隔很远。"
+        }
+      }
+    }
+  }
 }
