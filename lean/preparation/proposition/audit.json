@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The current state is always at least the positive root. The update at the root fixes the state.",
+      "clause": "step",
+      "conclusion": "The inner quotient divides the fixed square by the current state. The resulting average is again rounded down.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For root one it begins at one, so the first hit has time zero without performing an update.",
+      "clause": "start",
+      "conclusion": "The iterate starts at the square of the selected root, with the root supplied as the constant parameter.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For any current state above the root, the next gap is nonnegative and smaller, so a hit exists.",
+      "clause": "hit",
+      "conclusion": "Equality at the specified iterate is required in the first conjunct of the first hit predicate.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the exclusion is vacuous. At positive times an earlier occurrence invalidates the witness.",
+      "clause": "first",
+      "conclusion": "The second conjunct excludes every natural time strictly smaller than the supplied time.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two runs have different squared starting states. The first example has counts fourteen and thirteen.",
+      "clause": "drops",
+      "conclusion": "The witness is the successor root's first hit count, and the smaller root must use exactly one greater count.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bound zero requires a positive drop index. The bound may also exceed the largest verified index.",
+      "clause": "unbounded",
+      "conclusion": "Every natural bound may be exceeded by a new drop witness, equivalent to an infinite set of drops.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible boundary index one has count zero and its successor has count one, so the boundary is no drop.",
+      "clause": "positive",
+      "conclusion": "The positive guard excludes zero, where the prescribed Newton division would not represent the intended iteration.",
+      "definitions": "A first hit uses the squared initial state, the specified average with integer quotient, and exclusion of every earlier hit.",
+      "dependencies": "Strict descent of the positive gap above the root ensures a finite first hit. The cited external reduction still assumes an unbounded window.",
+      "hypotheses": "Every chosen index is positive, with the second run using its successor and the square of that successor.",
+      "nonvacuity": "The direct run at nineteen hundred eighty four confirms that the drop predicate has instances, without establishing unboundedness.",
+      "quantifiers": "Every natural bound is quantified before choosing a strictly larger index and its first hit witness.",
+      "scope_and_credit": "Alekseyev states the conjecture in line eight. Richardson formalizes the first hit problem, and the later two premise reduction is conditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "940e26226beae0b03c07674955ea2643e281385f4b70d6fc57b4c1bee82ffb9f",
+  "repository": "lean4human/L4H-20261223-151819-6F36-AlekseyevNewtonDropInfinitude",
+  "reviewer_operation": "site-review-gtrHpX8P77USTOzYU_pDMNqCA3vPrDuAlKCNlvCGwfk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target gives an index above every bound. On the natural numbers this is equivalent to an infinite set of indices. At each chosen index two independent runs have first hits differing by exactly one, with the source initial value and integer update.",
+  "source_digest": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6",
+  "target_id": "proposition"
+}

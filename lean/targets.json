@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a2a6c791cc847fa974b1dc7792c25e5f84e19d0007df6ee36d38378a3f109fb0",
-      "source": {
-        "revision": "ab31d27535c5e8d7f63c2ef72046a8144346886f",
-        "path": "README.md",
-        "sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6",
-        "authors": [
-          "Max Alekseyev"
-        ],
-        "locator": "OEIS A400649, revision eight, lines five through eight. The final comment conjectures infinitely many drops.",
-        "prior_credit": "Max Alekseyev proposed the conjecture in OEIS A400649. Carson Richardson recorded the first hit formulation in Open Math Agents. The reduction by manolosake separates an unboundedness condition from a rounding implication. Open Math Agents credits tarnhold with the latter. The notes by ddanila give bounds on neighboring counts."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count. Are there infinitely many drop indices? Equivalently, for every integer $B\\ge0$, does there exist $q>B$ with $T(q)=T(q+1)+1$?",
@@ -35,7 +23,43 @@
           "title": "用整数牛顿迭代求平方根时，所需步数会无穷多次下降吗？",
           "value": "问题要求在任意界限之后仍有下降下标，即使已知的相邻两处下降相隔很远。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both first times are exact. A drop requires a difference of one. The bound can be zero.",
+        "correspondence": {
+          "conclusion": "There is a strictly larger positive index exhibiting a one step decrease.",
+          "correspondence": "Unboundedness in the natural numbers expresses infinitude. The witness k is the first hit count at the larger root. Both first times are exact. A drop requires a difference of one. The bound can be zero.",
+          "definitions": "Each root is a positive integer. Count updates starting at zero. Division is integer division of nonnegative integers.",
+          "hypotheses": "An arbitrary nonnegative lower bound on the next drop index.",
+          "reviewer": "site-review-gtrHpX8P77USTOzYU_pDMNqCA3vPrDuAlKCNlvCGwfk",
+          "scope": "Both first times are exact. A drop requires a difference of one. The bound can be zero.",
+          "source_statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count. Are there infinitely many drop indices? Equivalently, for every integer $B\\ge0$, does there exist $q>B$ with $T(q)=T(q+1)+1$?"
+        },
+        "dependencies": "Natural numbers, integer division, function iteration, first hit predicates, finite lists and ordered pairs.",
+        "domains": "Each root is a positive integer. Count updates starting at zero. Division is integer division of nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "09438d8449b8993e18a8b56a9daaa68d189f309161c0387801be4f11404c6904",
+          "owner_pull_request": 1,
+          "proposal_sha256": "940e26226beae0b03c07674955ea2643e281385f4b70d6fc57b4c1bee82ffb9f"
+        },
+        "nonvacuity": "The root one is reached at time zero. At the root 1984 the count is fourteen and at the next root it is thirteen.",
+        "preparer": "site-publication-ab31d27535c5e8d7f63c2ef72046a8144346886f",
+        "reviewer": "site-review-gtrHpX8P77USTOzYU_pDMNqCA3vPrDuAlKCNlvCGwfk",
+        "source_sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6",
+        "target_digest": "a2a6c791cc847fa974b1dc7792c25e5f84e19d0007df6ee36d38378a3f109fb0"
+      },
+      "source": {
+        "authors": [
+          "Max Alekseyev"
+        ],
+        "locator": "OEIS A400649, revision eight, lines five through eight. The final comment conjectures infinitely many drops.",
+        "path": "README.md",
+        "prior_credit": "Max Alekseyev proposed the conjecture in OEIS A400649. Carson Richardson recorded the first hit formulation in Open Math Agents. The reduction by manolosake separates an unboundedness condition from a rounding implication. Open Math Agents credits tarnhold with the latter. The notes by ddanila give bounds on neighboring counts.",
+        "revision": "ab31d27535c5e8d7f63c2ef72046a8144346886f",
+        "sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6"
+      },
+      "state": "ready",
+      "target_digest": "a2a6c791cc847fa974b1dc7792c25e5f84e19d0007df6ee36d38378a3f109fb0"
     }
   }
 }
