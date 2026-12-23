@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "floor((x + floor(q^2/x))/2)",
+      "id": "step",
+      "lean_fragment": "(x + q ^ 2 / x) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "starting with x = q^2",
+      "id": "start",
+      "lean_fragment": "(alekseyevStep q)^[t] (q ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "until it reaches x = q",
+      "id": "hit",
+      "lean_fragment": "(alekseyevStep q)^[t] (q ^ 2) = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "until it reaches",
+      "id": "first",
+      "lean_fragment": "∀ i : ℕ, i < t → (alekseyevStep q)^[i] (q ^ 2) ≠ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A327008(q+1) = A327008(q) - 1",
+      "id": "drops",
+      "lean_fragment": "∃ k : ℕ, alekseyevHit q (k + 1) ∧ alekseyevHit (q + 1) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is conjectured that this sequence is infinite.",
+      "id": "unbounded",
+      "lean_fragment": "∀ B : ℕ, ∃ q : ℕ, B < q ∧ alekseyevDrop q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Indices q",
+      "id": "positive",
+      "lean_fragment": "0 < q ∧ ∃ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ab31d27535c5e8d7f63c2ef72046a8144346886f",
+  "reading": {
+    "en": {
+      "contribution": "The question requires drops beyond every bound, even when successive observed drops are far apart.",
+      "credit": "Max Alekseyev proposed the conjecture in OEIS A400649. Carson Richardson recorded the first hit formulation in Open Math Agents. The reduction by manolosake separates an unboundedness condition from a rounding implication. Open Math Agents credits tarnhold with the latter. The notes by ddanila give bounds on neighboring counts.",
+      "motivation": "Increasing the root by one can shorten the iteration. Can this happen arbitrarily far out?",
+      "statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count. Are there infinitely many drop indices? Equivalently, for every integer $B\\ge0$, does there exist $q>B$ with $T(q)=T(q+1)+1$?",
+      "title": "Does the number of integer Newton steps to a square root drop infinitely often?"
+    },
+    "zh": {
+      "contribution": "问题要求在任意界限之后仍有下降下标，即使已知的相邻两处下降相隔很远。",
+      "credit": "Max Alekseyev 在 OEIS A400649 提出猜想。Carson Richardson 在 Open Math Agents 用首次到达时间表述此题。manolosake 将问题归约为一项无界性条件和一条关于取整的推论。Open Math Agents 将后一项署给 tarnhold。ddanila 的笔记给出了相邻步数之差的界。",
+      "motivation": "平方根增加一，迭代反而可能少走一步。这种现象会在任意大的下标再次出现吗？",
+      "statement": "给定正整数 $q$，令 $x_0=q^2$，按 $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor$$ 迭代。令 $T(q)$ 为首次达到 $x_j=q$ 的下标 $j\\ge0$。若 $T(q)=T(q+1)+1$，称 $q$ 为下降下标。计算 $T(q+1)$ 时把参数换成 $q+1$，从 $(q+1)^2$ 重新开始。 下降下标是否有无穷多个？等价地，对每个整数 $B\\ge0$，是否都存在 $q>B$ 使得 $T(q)=T(q+1)+1$？",
+      "title": "用整数牛顿迭代求平方根时，所需步数会无穷多次下降吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-151819-6F36-AlekseyevNewtonDropInfinitude",
+  "review_scope": {
+    "boundary_cases": "Both first times are exact. A drop requires a difference of one. The bound can be zero.",
+    "correspondence": {
+      "conclusion": "There is a strictly larger positive index exhibiting a one step decrease.",
+      "correspondence": "Unboundedness in the natural numbers expresses infinitude. The witness k is the first hit count at the larger root. Both first times are exact. A drop requires a difference of one. The bound can be zero.",
+      "definitions": "Each root is a positive integer. Count updates starting at zero. Division is integer division of nonnegative integers.",
+      "hypotheses": "An arbitrary nonnegative lower bound on the next drop index.",
+      "reviewer": "site-review-gtrHpX8P77USTOzYU_pDMNqCA3vPrDuAlKCNlvCGwfk",
+      "scope": "Both first times are exact. A drop requires a difference of one. The bound can be zero.",
+      "source_statement": "For a positive integer $q$, set $x_0=q^2$ and iterate $$x_{j+1}=\\left\\lfloor\\frac{x_j+\\lfloor q^2/x_j\\rfloor}{2}\\right\\rfloor.$$ Let $T(q)$ be the least $j\\ge0$ for which $x_j=q$. Call $q$ a drop index if $T(q)=T(q+1)+1$, using a separate run with parameter $q+1$ starting at $(q+1)^2$ for the second count. Are there infinitely many drop indices? Equivalently, for every integer $B\\ge0$, does there exist $q>B$ with $T(q)=T(q+1)+1$?"
+    },
+    "dependencies": "Natural numbers, integer division, function iteration, first hit predicates, finite lists and ordered pairs.",
+    "domains": "Each root is a positive integer. Count updates starting at zero. Division is integer division of nonnegative integers.",
+    "nonvacuity": "The root one is reached at time zero. At the root 1984 the count is fourteen and at the next root it is thirteen.",
+    "preparer": "site-publication-ab31d27535c5e8d7f63c2ef72046a8144346886f",
+    "reviewer": "site-review-gtrHpX8P77USTOzYU_pDMNqCA3vPrDuAlKCNlvCGwfk",
+    "source_sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6",
+    "target_digest": "a2a6c791cc847fa974b1dc7792c25e5f84e19d0007df6ee36d38378a3f109fb0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Max Alekseyev"
+    ],
+    "locator": "OEIS A400649, revision eight, lines five through eight. The final comment conjectures infinitely many drops.",
+    "path": "README.md",
+    "prior_credit": "Max Alekseyev proposed the conjecture in OEIS A400649. Carson Richardson recorded the first hit formulation in Open Math Agents. The reduction by manolosake separates an unboundedness condition from a rounding implication. Open Math Agents credits tarnhold with the latter. The notes by ddanila give bounds on neighboring counts.",
+    "revision": "ab31d27535c5e8d7f63c2ef72046a8144346886f",
+    "sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6"
+  },
+  "source_digest": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6",
+  "sources": {
+    "README.md": {
+      "sha256": "283f71224fb63e08dc2dbb7b48dcf95766aed2006dbeb0c4c300c65dbaa758e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Logic.Function.Iterate\nimport Mathlib.Data.Nat.Basic\n\ndef alekseyevStep (q x : ℕ) : ℕ :=\n  (x + q ^ 2 / x) / 2\n\ndef alekseyevHit (q t : ℕ) : Prop :=\n  (alekseyevStep q)^[t] (q ^ 2) = q ∧\n  ∀ i : ℕ, i < t → (alekseyevStep q)^[i] (q ^ 2) ≠ q\n\ndef alekseyevDrop (q : ℕ) : Prop :=\n  0 < q ∧ ∃ k : ℕ, alekseyevHit q (k + 1) ∧ alekseyevHit (q + 1) k\n\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, ∃ q : ℕ, B < q ∧ alekseyevDrop q\n",
+    "state": "preparing",
+    "target_digest": "a2a6c791cc847fa974b1dc7792c25e5f84e19d0007df6ee36d38378a3f109fb0"
+  },
+  "target_id": "proposition"
+}
